@@ -1,0 +1,223 @@
+import type { AppState } from "./types";
+
+export const DEMO_ACCOUNTS = {
+  admin: { email: "admin@beautymatch.com", password: "admin123" },
+  client: { email: "client@beautymatch.com", password: "client123" },
+} as const;
+
+export const seedState: AppState = {
+  users: [
+    {
+      id: "U001",
+      name: "Admin BeautyMatch",
+      email: DEMO_ACCOUNTS.admin.email,
+      password: DEMO_ACCOUNTS.admin.password,
+      role: "admin",
+    },
+    {
+      id: "U002",
+      name: "Alya Putri",
+      email: DEMO_ACCOUNTS.client.email,
+      password: DEMO_ACCOUNTS.client.password,
+      role: "client",
+    },
+    {
+      id: "U003",
+      name: "Sinta Maharani",
+      email: "sinta@example.com",
+      password: "sinta123",
+      role: "client",
+    },
+    {
+      id: "U004",
+      name: "Dewi Lestari",
+      email: "dewi@example.com",
+      password: "dewi123",
+      role: "client",
+    },
+  ],
+  categories: [
+    {
+      id: "C001",
+      name: "Foundation",
+      description: "Alas bedak cair untuk meratakan warna kulit.",
+    },
+    {
+      id: "C002",
+      name: "Concealer",
+      description: "Menyamarkan noda, kemerahan, dan lingkar mata.",
+    },
+    {
+      id: "C003",
+      name: "Skin Tint",
+      description: "Coverage ringan dengan hasil akhir natural.",
+    },
+    {
+      id: "C004",
+      name: "Cushion",
+      description: "Alas bedak praktis dalam bentuk compact.",
+    },
+  ],
+  products: [
+    {
+      id: "P001",
+      name: "True Match Foundation",
+      brand: "L'Oreal",
+      categoryId: "C001",
+      price: 189000,
+      description:
+        "Foundation cair dengan coverage medium yang menyatu dengan warna kulit. Teksturnya ringan, tidak terasa berat, dan memberi hasil akhir natural sepanjang hari.",
+      image: "foundation-glass",
+      createdAt: "2026-09-02T09:00:00.000Z",
+    },
+    {
+      id: "P002",
+      name: "Fit Me Foundation",
+      brand: "Maybelline",
+      categoryId: "C001",
+      price: 155000,
+      description:
+        "Foundation matte yang membantu menyamarkan pori dan mengontrol kilap. Cocok untuk pemakaian harian dengan hasil akhir halus.",
+      image: "foundation-matte",
+      createdAt: "2026-09-18T09:00:00.000Z",
+    },
+    {
+      id: "P003",
+      name: "Perfect Cover Concealer",
+      brand: "Wardah",
+      categoryId: "C002",
+      price: 75000,
+      description:
+        "Concealer dengan coverage tinggi untuk menutup noda dan lingkar mata. Mudah dibaurkan dan tidak mudah masuk ke garis halus.",
+      image: "concealer-stick",
+      createdAt: "2026-10-05T09:00:00.000Z",
+    },
+    {
+      id: "P004",
+      name: "Skin Tint",
+      brand: "Rose All Day",
+      categoryId: "C003",
+      price: 129000,
+      description:
+        "Skin tint ringan dengan hasil akhir segar dan sehat. Meratakan warna kulit tanpa menutupi tekstur alami wajah.",
+      image: "skin-tint",
+      createdAt: "2026-10-22T09:00:00.000Z",
+    },
+    {
+      id: "P005",
+      name: "Flawless Cushion",
+      brand: "Make Over",
+      categoryId: "C004",
+      price: 165000,
+      description:
+        "Cushion dengan coverage yang bisa ditumpuk dan hasil akhir satin. Praktis dibawa untuk touch up kapan saja.",
+      image: "cushion",
+      createdAt: "2026-11-10T09:00:00.000Z",
+    },
+    {
+      id: "P006",
+      name: "Liquid Concealer",
+      brand: "Hanasui",
+      categoryId: "C002",
+      price: 45000,
+      description:
+        "Concealer cair yang ringan dan mudah diratakan. Pilihan terjangkau untuk menyamarkan noda dan mencerahkan area bawah mata.",
+      image: "concealer-liquid",
+      createdAt: "2026-12-01T09:00:00.000Z",
+    },
+  ],
+  shades: [
+    {
+      id: "S001",
+      productId: "P001",
+      name: "Ivory",
+      skinTone: "Fair",
+      undertone: "Cool",
+      description: "Putih gading dengan sentuhan pink lembut untuk kulit sangat terang.",
+    },
+    {
+      id: "S002",
+      productId: "P001",
+      name: "Beige",
+      skinTone: "Light",
+      undertone: "Neutral",
+      description: "Beige seimbang untuk kulit terang, tidak terlalu kuning atau pink.",
+    },
+    {
+      id: "S003",
+      productId: "P002",
+      name: "Warm Nude",
+      skinTone: "Medium",
+      undertone: "Warm",
+      description: "Nude hangat dengan rona kekuningan untuk kulit sawo matang.",
+    },
+    {
+      id: "S004",
+      productId: "P002",
+      name: "Natural Beige",
+      skinTone: "Light",
+      undertone: "Neutral",
+      description: "Beige natural yang menyatu dengan kulit terang.",
+    },
+    {
+      id: "S005",
+      productId: "P003",
+      name: "Light Ivory",
+      skinTone: "Fair",
+      undertone: "Cool",
+      description: "Gading terang dengan rona dingin untuk mencerahkan area bawah mata.",
+    },
+    {
+      id: "S006",
+      productId: "P003",
+      name: "Sand",
+      skinTone: "Medium",
+      undertone: "Warm",
+      description: "Warna pasir hangat untuk menyamarkan noda di kulit medium.",
+    },
+    {
+      id: "S007",
+      productId: "P004",
+      name: "Honey",
+      skinTone: "Tan",
+      undertone: "Warm",
+      description: "Rona madu keemasan untuk kulit kecokelatan.",
+    },
+    {
+      id: "S008",
+      productId: "P005",
+      name: "Natural",
+      skinTone: "Medium",
+      undertone: "Neutral",
+      description: "Warna natural seimbang untuk kulit medium.",
+    },
+    {
+      id: "S009",
+      productId: "P006",
+      name: "Vanilla",
+      skinTone: "Light",
+      undertone: "Cool",
+      description: "Vanilla lembut dengan rona dingin untuk kulit terang.",
+    },
+    {
+      id: "S010",
+      productId: "P006",
+      name: "Caramel",
+      skinTone: "Deep",
+      undertone: "Warm",
+      description: "Karamel hangat yang kaya untuk kulit gelap.",
+    },
+  ],
+  favorites: [
+    { id: "F001", userId: "U002", productId: "P002" },
+    { id: "F002", userId: "U002", productId: "P003" },
+    { id: "F003", userId: "U003", productId: "P001" },
+    { id: "F004", userId: "U003", productId: "P002" },
+    { id: "F005", userId: "U004", productId: "P005" },
+  ],
+  profiles: [
+    { userId: "U002", skinTone: "Medium", undertone: "Warm", skinType: "Combination" },
+    { userId: "U003", skinTone: "Fair", undertone: "Cool", skinType: "Dry" },
+  ],
+  sessionUserId: null,
+};

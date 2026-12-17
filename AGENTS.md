@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- App data and the simulated session live in one browser store, `src/store/beautymatch.ts`, persisted to localStorage; pages read it with `useAppState()` and change it only through that file's functions. Why: the user asked for mock data without a backend.
+- `/admin` and `/app` are `ssr: false` layout routes whose `beforeLoad` checks the role from that store. Why: the session only exists in the browser.
+- Products store an image key from `src/data/product-images.ts` (or an https URL), never a bundled URL. Why: bundled URLs change per build and would go stale in localStorage.
+- UI copy is in Indonesian.
